@@ -45,7 +45,7 @@ user@modle-tut:/tmp$ gzip -dk hg38.fa.gz
 # Find CTCF binding sites using MAST and write results in BED format
 user@modle-tut:/tmp$ mast -hit_list MA0139.1.meme hg38.fa |
     grep -v  '^#' |
-    awk 'BEGIN { FS="[[:space:]]+"; OFS="\t"; } { print $1,$5,$6,$3";"$4,$7,substr($2, 1, 1) } |
+    awk 'BEGIN { FS="[[:space:]]+"; OFS="\t"; } { print $1,$5,$6,$3";"$4,$7,substr($2, 1, 1) }' |
     gzip -9 > ctcf_binding_sites.bed.gz
 ```
 
