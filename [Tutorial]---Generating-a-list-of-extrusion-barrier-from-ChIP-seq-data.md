@@ -73,7 +73,7 @@ For this reason, it is crucial to filter this list using e.g. CTCF ChIP-seq data
 
 ```console
 # Run bedtools to filter out CTCF binding sites not overlapping CTCF ChIP peaks
-user@modle-tut:/tmp$ bedtool intersect -wa -a barriers.bed.gz -b ENCFF330SHG.bed.gz |
+user@modle-tut:/tmp$ bedtools intersect -wa -a barriers.bed.gz -b ENCFF330SHG.bed.gz |
     sort -u |
     gzip -9 > ctcf_binding_sites.filtered.bed.gz
 ```
