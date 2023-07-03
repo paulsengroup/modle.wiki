@@ -45,7 +45,7 @@ user@modle-tut:/tmp$ gzip -dk hg38.fa.gz
 # Find CTCF binding sites using MAST and write results in BED format
 user@modle-tut:/tmp$ mast -hit_list MA0139.1.meme hg38.fa |
     grep -v  '^#' |
-    awk 'BEGIN { FS="[[:space:]]+"; OFS="\t"; } { print $1,$5,$6,$3";"$4,$7,substr($2, 1, 1) }' |
+    awk 'BEGIN { FS="[[:space:]]+"; OFS="\t"; } { print $1,$5,$6,$3";"$4,"0",substr($2, 1, 1) }' |
     gzip -9 > ctcf_binding_sites.bed.gz
 ```
 
@@ -53,16 +53,16 @@ This will generate a gzip-compressed BED6 file like the following:
 ```console
 user@modle-tut:/tmp$ zcat ctcf_binding_sites.bed.gz | head
 
-chr1	10471	10489	MA0139.1;CTCF	802.84	-
-chr1	11164	11182	MA0139.1;CTCF	747.44	-
-chr1	11223	11241	MA0139.1;CTCF	2243.15	-
-chr1	11281	11299	MA0139.1;CTCF	2076.96	-
-chr1	11340	11358	MA0139.1;CTCF	1079.82	-
-chr1	11402	11420	MA0139.1;CTCF	932.10	-
-chr1	14231	14249	MA0139.1;CTCF	895.16	-
-chr1	15228	15246	MA0139.1;CTCF	802.84	-
-chr1	15627	15645	MA0139.1;CTCF	1042.89	-
-chr1	16651	16669	MA0139.1;CTCF	969.03	+
+chr1	10471	10489	MA0139.1;CTCF	0	-
+chr1	11164	11182	MA0139.1;CTCF	0	-
+chr1	11223	11241	MA0139.1;CTCF	0	-
+chr1	11281	11299	MA0139.1;CTCF	0	-
+chr1	11340	11358	MA0139.1;CTCF	0	-
+chr1	11402	11420	MA0139.1;CTCF	0	-
+chr1	14231	14249	MA0139.1;CTCF	0	-
+chr1	15228	15246	MA0139.1;CTCF	0	-
+chr1	15627	15645	MA0139.1;CTCF	0	-
+chr1	16651	16669	MA0139.1;CTCF	0	+
 ```
 
 This file contains all CTCF binding sites identified by MAST (regardless of whether they are actually bound by CTCF)
@@ -73,7 +73,7 @@ For this reason, it is crucial to filter this list using e.g. CTCF ChIP-seq data
 
 ```console
 # Run bedtools to filter out CTCF binding sites not overlapping CTCF ChIP peaks
-user@modle-tut:/tmp$ bedtools intersect -wa -a barriers.bed.gz -b ENCFF330SHG.bed.gz |
+user@modle-tut:/tmp$ bedtools intersect -wa -a ctcf_binding_sites.bed.gz -b ENCFF330SHG.bed.gz |
     sort -u |
     gzip -9 > ctcf_binding_sites.filtered.bed.gz
 ```
