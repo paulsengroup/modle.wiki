@@ -37,10 +37,13 @@ conda activate modle-tut
 
 <details>
 <summary>Alternatives to fold change over control</summary>
+
 If you do not have a BigWig file with FC over control, you can instead use peak summits.
+
 Assuming you have summits in BED format, these are the additional step you have to follow before proceeding with the tutorial:
+
 1. Convert BED to bedGraph `cut -f 1-3,5 summits.bed | sort -k1,1 -k2,2n > summits.bedgraph`
-2. Convert bedGraph to bigWig `bedGraphToBigWig summits.bedgraph hg38.chrom.sizes summits.bw
+2. Convert bedGraph to bigWig `bedGraphToBigWig summits.bedgraph hg38.chrom.sizes summits.bw`
 
 Now use `summits.bw` in place of `ENCFF851FYN.bigWig` throughout the tutorial.
 </details>
